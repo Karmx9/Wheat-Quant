@@ -1,0 +1,54 @@
+regions:
+  kansas_oklahoma:
+    bbox: [-102, 34, -94, 40]
+    weight: 0.35
+    crop_type: "hard_red_winter"
+    critical_months: [3, 4, 5, 6]   # March–June: tillering → heading → harvest
+    description: "US Southern Plains — largest HRW wheat belt"
+
+  black_sea:
+    bbox: [28, 44, 42, 52]
+    weight: 0.40
+    crop_type: "soft_red_winter"
+    critical_months: [4, 5, 6, 7]
+    description: "Ukraine/Russia/Romania — ~30% of global exports"
+
+  punjab_india:
+    bbox: [73, 28, 77, 32]
+    weight: 0.15
+    crop_type: "hard_red_spring"
+    critical_months: [2, 3, 4]
+    description: "India Punjab breadbasket"
+
+  australia_west:
+    bbox: [115, -35, 122, -28]
+    weight: 0.10
+    crop_type: "hard_red_spring"
+    critical_months: [10, 11, 12]   # Southern Hemisphere
+    description: "Western Australia wheat belt"
+
+importer_countries:
+  - code: "EG"
+    name: "Egypt"
+    import_rank: 1
+    weight: 0.30
+  - code: "TR"
+    name: "Turkey"
+    import_rank: 2
+    weight: 0.25
+  - code: "ID"
+    name: "Indonesia"
+    import_rank: 3
+    weight: 0.20
+  - code: "NG"
+    name: "Nigeria"
+    import_rank: 4
+    weight: 0.15
+  - code: "PH"
+    name: "Philippines"
+    import_rank: 5
+    weight: 0.10
+
+trends_keywords:
+  importers: ["wheat price", "flour price", "bread price", "wheat import"]
+  exporters: ["wheat drought", "crop failure", "wheat shortage"]

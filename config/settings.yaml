@@ -1,0 +1,53 @@
+system:
+  name: "WheatQuantSystem"
+  version: "1.0.0"
+  mode: "paper"        # paper | live | backtest
+  log_level: "INFO"
+
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2025-12-31"
+  initial_capital: 100000
+  commission_per_trade: 1.00   # dollars per WEAT trade (flat)
+  slippage_bps: 5              # basis points on execution
+  rebalance_frequency: "weekly"
+
+signals:
+  weights:
+    ndvi: 0.35
+    weather: 0.30
+    cot: 0.25
+    trends: 0.10
+  long_threshold: 0.30         # composite > this → go LONG
+  short_threshold: -0.30       # composite < this → go SHORT
+  min_signals_required: 3      # minimum non-null signals required to trade
+  hysteresis_band: 0.05        # must cross threshold by this much extra to flip
+  min_confidence: 0.55         # minimum signal agreement to enter
+
+risk:
+  max_position_pct: 0.20       # max 20% of portfolio in WEAT
+  max_drawdown_halt: 0.15      # halt all trading at 15% drawdown
+  vol_target_annual: 0.12      # 12% annualised volatility target
+  kelly_fraction: 0.25         # quarter-Kelly (conservative)
+
+execution:
+  broker: "paper"              # paper | tastytrade | alpaca
+  order_type: "market"
+  time_in_force: "day"
+  pre_market_buffer_minutes: 30
+
+data:
+  raw_dir: "data/raw"
+  db_path: "data/wheat_quant.duckdb"
+  cache_max_age_days: 6
+
+alerts:
+  email_enabled: false
+  smtp_host: ""
+  smtp_port: 587
+  from_address: ""
+  to_address: ""
+
+monitoring:
+  dashboard_port: 8501
+  dead_man_days: 8

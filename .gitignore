@@ -1,0 +1,21 @@
+.env
+config/credentials.yaml
+data/raw/
+data/*.duckdb
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+logs/
+backtest/results/*.html
+backtest/results/*.csv
+.DS_Store
+
+# Node / Next.js
+website/node_modules/
+website/.next/
+website/out/
+website/.env.local
